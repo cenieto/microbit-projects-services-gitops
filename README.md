@@ -19,7 +19,7 @@ micro:bit → `estacion-thingspeak` → ThingSpeak (guarda las medidas) → Graf
 Git Sync no guarda las fuentes de datos: esto se hace a mano, una sola vez.
 
 1. En Grafana: **Connections > Data sources > Add new data source > Infinity**. Si no aparece, instala antes el plugin en **Connections > Add new connection**.
-2. **Main**: ponle exactamente el nombre `thingspeak-microbit-meteo`. El panel la busca por ese nombre.
+2. **Main**: ponle el nombre `thingspeak-microbit-meteo`.
 3. **URL, Headers & Params > Base URL**: `https://api.thingspeak.com/channels/ID_DEL_CANAL`, con el número de tu canal y sin `/` al final.
 4. Solo si el canal es privado, en **Authentication** elige **API Key Value pair**:
    - **Key**: `api_key`
@@ -29,13 +29,17 @@ Git Sync no guarda las fuentes de datos: esto se hace a mano, una sola vez.
 5. **Health check**: actívalo con la URL `https://api.thingspeak.com/channels/ID_DEL_CANAL/feeds.json?results=1`.
 6. **Save & test**.
 
-Si cambias el nombre de la fuente, cambia también `regex` en la variable `fuente` del panel. No escribas claves en este repositorio.
+El panel busca la fuente por su UID (`bg8jvxudgn8qoe`, el final de la dirección de su página en Grafana). Si la borras y la creas de nuevo, tendrá otro: cámbialo en todo el fichero del panel. No escribas claves en este repositorio.
 
 ## 2. Git Sync
 
 1. En GitHub, crea un *fine-grained personal access token* solo para este repositorio, con estos permisos: Administration (lectura), Contents, Pull requests y Webhooks (lectura y escritura).
 2. En Grafana: **Administration > General > Provisioning > GitHub**. Pega la URL del repositorio y el token.
 3. Rama `main`, carpeta `grafana/`.
+
+## 3. Compartir el panel
+
+**Share > Share externally > Anyone with the link**. Los paneles públicos no admiten variables de Grafana: no añadas ninguna. Las fechas usan `${__timeFrom}` y `${__timeTo}`, que calcula Infinity en el servidor, en UTC.
 
 ## Batería
 

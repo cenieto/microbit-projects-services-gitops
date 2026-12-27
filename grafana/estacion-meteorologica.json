@@ -18,21 +18,7 @@
   },
   "links": [],
   "templating": {
-    "list": [
-      {
-        "name": "fuente",
-        "label": "Fuente",
-        "type": "datasource",
-        "query": "yesoreyeram-infinity-datasource",
-        "hide": 2,
-        "refresh": 1,
-        "regex": "/^thingspeak-microbit-meteo$/",
-        "multi": false,
-        "includeAll": false,
-        "options": [],
-        "current": {}
-      }
-    ]
+    "list": []
   },
   "panels": [
     {
@@ -41,7 +27,7 @@
       "title": "Última medida",
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
-        "uid": "${fuente}"
+        "uid": "bg8jvxudgn8qoe"
       },
       "gridPos": {
         "h": 5,
@@ -55,7 +41,7 @@
           "refId": "A",
           "datasource": {
             "type": "yesoreyeram-infinity-datasource",
-            "uid": "${fuente}"
+            "uid": "bg8jvxudgn8qoe"
           },
           "type": "json",
           "source": "url",
@@ -198,7 +184,7 @@
       "title": "Temperatura",
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
-        "uid": "${fuente}"
+        "uid": "bg8jvxudgn8qoe"
       },
       "gridPos": {
         "h": 8,
@@ -211,13 +197,13 @@
           "refId": "A",
           "datasource": {
             "type": "yesoreyeram-infinity-datasource",
-            "uid": "${fuente}"
+            "uid": "bg8jvxudgn8qoe"
           },
           "type": "json",
           "source": "url",
           "parser": "backend",
           "format": "table",
-          "url": "/feeds.json?start=${__from:date:YYYY-MM-DD HH:mm:ss}&end=${__to:date:YYYY-MM-DD HH:mm:ss}&timezone=${__timezone}",
+          "url": "/feeds.json?start=${__timeFrom:date:YYYY-MM-DD HH:mm:ss}&end=${__timeTo:date:YYYY-MM-DD HH:mm:ss}&timezone=UTC",
           "url_options": {
             "method": "GET",
             "data": ""
@@ -307,7 +293,7 @@
       "title": "Presión",
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
-        "uid": "${fuente}"
+        "uid": "bg8jvxudgn8qoe"
       },
       "gridPos": {
         "h": 8,
@@ -320,13 +306,13 @@
           "refId": "A",
           "datasource": {
             "type": "yesoreyeram-infinity-datasource",
-            "uid": "${fuente}"
+            "uid": "bg8jvxudgn8qoe"
           },
           "type": "json",
           "source": "url",
           "parser": "backend",
           "format": "table",
-          "url": "/feeds.json?start=${__from:date:YYYY-MM-DD HH:mm:ss}&end=${__to:date:YYYY-MM-DD HH:mm:ss}&timezone=${__timezone}",
+          "url": "/feeds.json?start=${__timeFrom:date:YYYY-MM-DD HH:mm:ss}&end=${__timeTo:date:YYYY-MM-DD HH:mm:ss}&timezone=UTC",
           "url_options": {
             "method": "GET",
             "data": ""
@@ -416,7 +402,7 @@
       "title": "Humedad",
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
-        "uid": "${fuente}"
+        "uid": "bg8jvxudgn8qoe"
       },
       "gridPos": {
         "h": 8,
@@ -429,13 +415,13 @@
           "refId": "A",
           "datasource": {
             "type": "yesoreyeram-infinity-datasource",
-            "uid": "${fuente}"
+            "uid": "bg8jvxudgn8qoe"
           },
           "type": "json",
           "source": "url",
           "parser": "backend",
           "format": "table",
-          "url": "/feeds.json?start=${__from:date:YYYY-MM-DD HH:mm:ss}&end=${__to:date:YYYY-MM-DD HH:mm:ss}&timezone=${__timezone}",
+          "url": "/feeds.json?start=${__timeFrom:date:YYYY-MM-DD HH:mm:ss}&end=${__timeTo:date:YYYY-MM-DD HH:mm:ss}&timezone=UTC",
           "url_options": {
             "method": "GET",
             "data": ""
@@ -527,7 +513,7 @@
       "title": "Batería",
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
-        "uid": "${fuente}"
+        "uid": "bg8jvxudgn8qoe"
       },
       "gridPos": {
         "h": 8,
@@ -541,7 +527,7 @@
           "refId": "A",
           "datasource": {
             "type": "yesoreyeram-infinity-datasource",
-            "uid": "${fuente}"
+            "uid": "bg8jvxudgn8qoe"
           },
           "type": "json",
           "source": "url",
