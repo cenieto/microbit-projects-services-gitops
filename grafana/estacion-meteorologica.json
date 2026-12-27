@@ -62,7 +62,7 @@
             },
             {
               "selector": "field3",
-              "text": "Presión",
+              "text": "Presión hPa",
               "type": "number"
             },
             {
@@ -75,9 +75,47 @@
       ],
       "transformations": [
         {
+          "id": "filterByValue",
+          "options": {
+            "type": "exclude",
+            "match": "any",
+            "filters": [
+              {
+                "fieldName": "Presión hPa",
+                "config": {
+                  "id": "isNull",
+                  "options": {}
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "binary",
+            "alias": "Presión",
+            "replaceFields": false,
+            "binary": {
+              "left": {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Presión hPa"
+                }
+              },
+              "operator": "/",
+              "right": {
+                "fixed": "1013.25"
+              }
+            }
+          }
+        },
+        {
           "id": "organize",
           "options": {
-            "excludeByName": {},
+            "excludeByName": {
+              "Presión hPa": true
+            },
             "renameByName": {},
             "indexByName": {
               "Temperatura": 0,
@@ -121,11 +159,11 @@
             "properties": [
               {
                 "id": "unit",
-                "value": "pressurehpa"
+                "value": "suffix:atm"
               },
               {
                 "id": "decimals",
-                "value": 0
+                "value": 3
               },
               {
                 "id": "color",
@@ -327,7 +365,7 @@
             },
             {
               "selector": "field3",
-              "text": "Presión",
+              "text": "Presión hPa",
               "type": "number"
             }
           ]
@@ -342,6 +380,13 @@
             "filters": [
               {
                 "fieldName": "Hora",
+                "config": {
+                  "id": "isNull",
+                  "options": {}
+                }
+              },
+              {
+                "fieldName": "Presión hPa",
                 "config": {
                   "id": "isNull",
                   "options": {}
@@ -361,12 +406,42 @@
               }
             ]
           }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "binary",
+            "alias": "Presión",
+            "replaceFields": false,
+            "binary": {
+              "left": {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Presión hPa"
+                }
+              },
+              "operator": "/",
+              "right": {
+                "fixed": "1013.25"
+              }
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Presión hPa": true
+            },
+            "indexByName": {},
+            "renameByName": {}
+          }
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "pressurehpa",
-          "decimals": 0,
+          "unit": "suffix:atm",
+          "decimals": 3,
           "color": {
             "mode": "fixed",
             "fixedColor": "purple"
@@ -394,7 +469,8 @@
           "mode": "single",
           "sort": "none"
         }
-      }
+      },
+      "description": "ThingSpeak guarda la presión en hPa; aquí se divide entre 1013,25 para verla en atmósferas."
     },
     {
       "id": 4,

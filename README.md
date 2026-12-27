@@ -10,7 +10,7 @@ micro:bit → `estacion-thingspeak` → ThingSpeak (guarda las medidas) → Graf
 |---|---|---|
 | `field1` | Hora de la medida | timestamp Unix, en segundos |
 | `field2` | Temperatura | °C |
-| `field3` | Presión | hPa |
+| `field3` | Presión | hPa (el panel la divide entre 1013,25 y la muestra en atm) |
 | `field4` | Humedad | % |
 | `field5` | Batería | V |
 
