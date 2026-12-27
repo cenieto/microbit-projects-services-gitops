@@ -43,7 +43,7 @@ El panel busca la fuente por su UID (`bg8jvxudgn8qoe`, el final de la dirección
 
 ## Carteles
 
-Los títulos de Grafana no admiten negrita, así que «El tiempo en el huerto» y «El tiempo ahora» están en el bloque de texto de arriba. Temperatura, presión y humedad van en un solo bloque para que sigan en la misma línea en el móvil.
+«El tiempo en el huerto» es un bloque de texto en HTML, arriba del todo; el tamaño de la letra se cambia en `font-size`. «El tiempo ahora» es el título del bloque de los últimos valores (los títulos de Grafana no admiten negrita). Temperatura, presión y humedad van en un solo bloque para que sigan en la misma línea en el móvil.
 
 ## Batería
 

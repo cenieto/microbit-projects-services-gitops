@@ -27,29 +27,29 @@
       "title": "",
       "transparent": true,
       "gridPos": {
-        "h": 3,
+        "h": 4,
         "w": 24,
         "x": 0,
         "y": 0
       },
       "options": {
-        "mode": "markdown",
-        "content": "## **El tiempo en el huerto**\n\n#### **El tiempo ahora**"
+        "mode": "html",
+        "content": "<h1 style=\"font-size: 40px; font-weight: bold; text-align: center; margin: 0;\">El tiempo en el huerto</h1>"
       }
     },
     {
       "id": 1,
       "type": "stat",
-      "title": "",
+      "title": "El tiempo ahora",
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
         "uid": "bg8jvxudgn8qoe"
       },
       "gridPos": {
-        "h": 5,
+        "h": 6,
         "w": 24,
         "x": 0,
-        "y": 3
+        "y": 4
       },
       "targets": [
         {
@@ -243,7 +243,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 8
+        "y": 10
       },
       "targets": [
         {
@@ -361,7 +361,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 16
+        "y": 18
       },
       "targets": [
         {
@@ -517,7 +517,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 24
+        "y": 26
       },
       "targets": [
         {
@@ -637,7 +637,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 32
+        "y": 34
       },
       "description": "Rojo: menos de 3,5 V. Amarillo: de 3,5 a 3,7 V. Verde: 3,7 V o más.",
       "targets": [
