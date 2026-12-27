@@ -1,6 +1,6 @@
 {
   "uid": "estacion-meteorologica",
-  "title": "Estación meteorológica",
+  "title": "El tiempo en el huerto",
   "tags": [
     "microbit"
   ],
@@ -22,9 +22,25 @@
   },
   "panels": [
     {
+      "id": 6,
+      "type": "text",
+      "title": "",
+      "transparent": true,
+      "gridPos": {
+        "h": 3,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "## **El tiempo en el huerto**\n\n#### **El tiempo ahora**"
+      }
+    },
+    {
       "id": 1,
       "type": "stat",
-      "title": "Última medida",
+      "title": "",
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
         "uid": "bg8jvxudgn8qoe"
@@ -33,9 +49,8 @@
         "h": 5,
         "w": 24,
         "x": 0,
-        "y": 0
+        "y": 3
       },
-      "description": "Los tres valores están en un solo bloque para que sigan en la misma línea en el móvil.",
       "targets": [
         {
           "refId": "A",
@@ -228,7 +243,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 5
+        "y": 8
       },
       "targets": [
         {
@@ -337,7 +352,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 13
+        "y": 16
       },
       "targets": [
         {
@@ -484,7 +499,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 21
+        "y": 24
       },
       "targets": [
         {
@@ -595,7 +610,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 29
+        "y": 32
       },
       "description": "Rojo: menos de 3,5 V. Amarillo: de 3,5 a 3,7 V. Verde: 3,7 V o más.",
       "targets": [

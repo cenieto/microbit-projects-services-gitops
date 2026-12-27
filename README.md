@@ -41,6 +41,10 @@ El panel busca la fuente por su UID (`bg8jvxudgn8qoe`, el final de la dirección
 
 **Share > Share externally > Anyone with the link**. Los paneles públicos no admiten variables de Grafana: no añadas ninguna. Las fechas usan `${__timeFrom}` y `${__timeTo}`, que calcula Infinity en el servidor, en UTC.
 
+## Carteles
+
+Los títulos de Grafana no admiten negrita, así que «El tiempo en el huerto» y «El tiempo ahora» están en el bloque de texto de arriba. Temperatura, presión y humedad van en un solo bloque para que sigan en la misma línea en el móvil.
+
 ## Batería
 
 Es una batería de litio 18650. Rojo: menos de 3,5 V. Amarillo: de 3,5 a 3,7 V. Verde: 3,7 V o más. Se cambia en `thresholds` del bloque *Batería*.
