@@ -44,4 +44,4 @@ Es una batería de litio 18650. Rojo: menos de 3,5 V. Amarillo: de 3,5 a 3,7 V. 
 ## Límites
 
 - ThingSpeak devuelve como mucho 8000 medidas por consulta: unas 44 horas con una medida cada 20 s, o unos 83 días con una cada 15 minutos. En un periodo más largo solo se ven las más recientes.
-- ThingSpeak elige las medidas por la hora en que se subieron, y la gráfica las dibuja en la hora de `field1`. Un fichero con horas antiguas se dibuja en su fecha, así que puede quedar fuera del periodo que se ve.
+- **Provisional**: las gráficas usan `created_at`, la hora a la que ThingSpeak recibió la medida, porque `field1` llega con valor 0. Para volver a la hora de la medida, en las tres gráficas cambia la columna `Hora`: selector `field1` y tipo `timestamp_epoch_s`.
