@@ -265,9 +265,9 @@
           "filters": [],
           "columns": [
             {
-              "selector": "created_at",
+              "selector": "field1",
               "text": "Hora",
-              "type": "timestamp"
+              "type": "timestamp_epoch_s"
             },
             {
               "selector": "field2",
@@ -289,6 +289,15 @@
                 "config": {
                   "id": "isNull",
                   "options": {}
+                }
+              },
+              {
+                "fieldName": "Hora",
+                "config": {
+                  "id": "lower",
+                  "options": {
+                    "value": 1735689600000
+                  }
                 }
               }
             ]
@@ -374,9 +383,9 @@
           "filters": [],
           "columns": [
             {
-              "selector": "created_at",
+              "selector": "field1",
               "text": "Hora",
-              "type": "timestamp"
+              "type": "timestamp_epoch_s"
             },
             {
               "selector": "field3",
@@ -398,6 +407,15 @@
                 "config": {
                   "id": "isNull",
                   "options": {}
+                }
+              },
+              {
+                "fieldName": "Hora",
+                "config": {
+                  "id": "lower",
+                  "options": {
+                    "value": 1735689600000
+                  }
                 }
               },
               {
@@ -521,9 +539,9 @@
           "filters": [],
           "columns": [
             {
-              "selector": "created_at",
+              "selector": "field1",
               "text": "Hora",
-              "type": "timestamp"
+              "type": "timestamp_epoch_s"
             },
             {
               "selector": "field4",
@@ -545,6 +563,15 @@
                 "config": {
                   "id": "isNull",
                   "options": {}
+                }
+              },
+              {
+                "fieldName": "Hora",
+                "config": {
+                  "id": "lower",
+                  "options": {
+                    "value": 1735689600000
+                  }
                 }
               }
             ]
