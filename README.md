@@ -19,7 +19,7 @@ micro:bit → `estacion-thingspeak` → ThingSpeak (guarda las medidas) → Graf
 Git Sync no guarda las fuentes de datos: esto se hace a mano, una sola vez.
 
 1. En Grafana: **Connections > Data sources > Add new data source > Infinity**. Si no aparece, instala antes el plugin en **Connections > Add new connection**.
-2. **Main**: ponle un nombre, por ejemplo `ThingSpeak`.
+2. **Main**: ponle exactamente el nombre `thingspeak-microbit-meteo`. El panel la busca por ese nombre.
 3. **URL, Headers & Params > Base URL**: `https://api.thingspeak.com/channels/ID_DEL_CANAL`, con el número de tu canal y sin `/` al final.
 4. Solo si el canal es privado, en **Authentication** elige **API Key Value pair**:
    - **Key**: `api_key`
@@ -29,7 +29,7 @@ Git Sync no guarda las fuentes de datos: esto se hace a mano, una sola vez.
 5. **Health check**: actívalo con la URL `https://api.thingspeak.com/channels/ID_DEL_CANAL/feeds.json?results=1`.
 6. **Save & test**.
 
-El panel usa la fuente Infinity que haya en Grafana. No escribas claves en este repositorio.
+Si cambias el nombre de la fuente, cambia también `regex` en la variable `fuente` del panel. No escribas claves en este repositorio.
 
 ## 2. Git Sync
 

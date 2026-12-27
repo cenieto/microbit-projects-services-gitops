@@ -26,7 +26,7 @@
         "query": "yesoreyeram-infinity-datasource",
         "hide": 2,
         "refresh": 1,
-        "regex": "",
+        "regex": "/^thingspeak-microbit-meteo$/",
         "multi": false,
         "includeAll": false,
         "options": [],
