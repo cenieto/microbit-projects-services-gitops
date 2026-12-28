@@ -43,7 +43,23 @@ El panel busca la fuente por su UID (`bg8jvxudgn8qoe`, el final de la dirección
 
 ## Carteles
 
-«El tiempo en el huerto» es un bloque de texto en HTML, arriba del todo; el tamaño de la letra se cambia en `font-size`. «El tiempo ahora» es el título del bloque de los últimos valores (los títulos de Grafana no admiten negrita). Temperatura, presión y humedad van en un solo bloque para que sigan en la misma línea en el móvil.
+«El tiempo en el huerto» es un bloque de texto en HTML, arriba del todo; el tamaño de la letra se cambia en `font-size`.
+
+## Medidas actuales
+
+El primer bloque enseña la hora de Madrid y la última medida que ha llegado a ThingSpeak en los últimos 60 minutos (`minutes=60`). Si no ha llegado ninguna, solo sale la hora. La hora es una consulta de Infinity sin internet (`inline`) con `${__timeTo}`: es la del momento en que se actualiza el panel, cada minuto. Temperatura, presión y humedad van en un solo bloque para que sigan en la misma línea en el móvil.
+
+## Escalas de las gráficas
+
+| Gráfica | Mínimo | Máximo |
+|---|---|---|
+| Temperatura | -10 °C | 50 °C |
+| Presión | 0,90 atm (912 hPa) | 1,04 atm (1054 hPa) |
+| Humedad | 0 % | 100 % |
+
+El sensor da la presión del sitio, no la que se da en los partes del tiempo (a nivel del mar): baja unas 0,012 atm por cada 100 m de altitud. La escala vale hasta unos 600 m. Más arriba, baja el mínimo en `min` de la gráfica *Presión*.
+
+Las horas de todo el panel son las de Madrid (`timezone`).
 
 ## Batería
 

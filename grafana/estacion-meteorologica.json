@@ -7,7 +7,7 @@
   "schemaVersion": 41,
   "editable": true,
   "graphTooltip": 1,
-  "timezone": "browser",
+  "timezone": "Europe/Madrid",
   "refresh": "1m",
   "time": {
     "from": "now-24h",
@@ -40,13 +40,13 @@
     {
       "id": 1,
       "type": "stat",
-      "title": "El tiempo ahora",
+      "title": "",
       "datasource": {
         "type": "yesoreyeram-infinity-datasource",
         "uid": "bg8jvxudgn8qoe"
       },
       "gridPos": {
-        "h": 6,
+        "h": 3,
         "w": 24,
         "x": 0,
         "y": 4
@@ -59,10 +59,31 @@
             "uid": "bg8jvxudgn8qoe"
           },
           "type": "json",
+          "source": "inline",
+          "parser": "backend",
+          "format": "table",
+          "data": "[{\"hora\": ${__timeTo}}]",
+          "root_selector": "",
+          "filters": [],
+          "columns": [
+            {
+              "selector": "hora",
+              "text": "Hora en Madrid",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "bg8jvxudgn8qoe"
+          },
+          "type": "json",
           "source": "url",
           "parser": "backend",
           "format": "table",
-          "url": "/feeds.json?results=10",
+          "url": "/feeds.json?minutes=60",
           "url_options": {
             "method": "GET",
             "data": ""
@@ -103,6 +124,10 @@
                 }
               }
             ]
+          },
+          "filter": {
+            "id": "byRefId",
+            "options": "B"
           }
         },
         {
@@ -123,6 +148,10 @@
                 "fixed": "1013.25"
               }
             }
+          },
+          "filter": {
+            "id": "byRefId",
+            "options": "B"
           }
         },
         {
@@ -137,12 +166,35 @@
               "Presión": 1,
               "Humedad": 2
             }
+          },
+          "filter": {
+            "id": "byRefId",
+            "options": "B"
           }
         }
       ],
       "fieldConfig": {
         "defaults": {},
         "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Hora en Madrid"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:HH:mm"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "text"
+                }
+              }
+            ]
+          },
           {
             "matcher": {
               "id": "byName",
@@ -243,7 +295,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 10
+        "y": 7
       },
       "targets": [
         {
@@ -332,7 +384,9 @@
             "pointSize": 5,
             "spanNulls": true,
             "axisPlacement": "auto"
-          }
+          },
+          "min": -10,
+          "max": 50
         },
         "overrides": []
       },
@@ -361,7 +415,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 18
+        "y": 15
       },
       "targets": [
         {
@@ -487,7 +541,9 @@
             "pointSize": 5,
             "spanNulls": true,
             "axisPlacement": "auto"
-          }
+          },
+          "min": 0.9,
+          "max": 1.04
         },
         "overrides": []
       },
@@ -517,7 +573,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 26
+        "y": 23
       },
       "targets": [
         {
@@ -637,7 +693,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 34
+        "y": 31
       },
       "description": "Rojo: menos de 3,5 V. Amarillo: de 3,5 a 3,7 V. Verde: 3,7 V o más.",
       "targets": [
