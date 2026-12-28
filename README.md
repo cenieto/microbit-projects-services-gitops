@@ -54,10 +54,10 @@ El primer bloque enseña la hora de Madrid y la última medida que ha llegado a 
 | Gráfica | Mínimo | Máximo |
 |---|---|---|
 | Temperatura | -10 °C | 50 °C |
-| Presión | 0,90 atm (912 hPa) | 1,04 atm (1054 hPa) |
+| Presión | 0,88 atm (892 hPa) | 1,04 atm (1054 hPa) |
 | Humedad | 0 % | 100 % |
 
-El sensor da la presión del sitio, no la que se da en los partes del tiempo (a nivel del mar): baja unas 0,012 atm por cada 100 m de altitud. La escala vale hasta unos 600 m. Más arriba, baja el mínimo en `min` de la gráfica *Presión*.
+El sensor da la presión del sitio, no la que se da en los partes del tiempo (a nivel del mar): baja unas 0,012 atm por cada 100 m de altitud. La escala vale hasta unos 800 m. Más arriba, baja el mínimo en `min` de la gráfica *Presión*.
 
 Las horas de todo el panel son las de Madrid (`timezone`).
 
