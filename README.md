@@ -61,6 +61,10 @@ El sensor da la presión del sitio, no la que se da en los partes del tiempo (a 
 
 Las horas de todo el panel son las de Madrid (`timezone`).
 
+## Gráficas suaves
+
+El sensor manda números enteros, y sin suavizar las gráficas suben y bajan a escalones. Cada gráfica enseña la media móvil centrada del 5 % de los puntos que se ven (en 24 horas, algo más de una hora) y une los puntos con una curva. Los picos cortos salen más bajos que en la realidad. Las medidas de ThingSpeak no cambian, y el bloque de los últimos valores no se suaviza. Se cambia en `windowSize` de cada gráfica.
+
 ## Batería
 
 Es una batería de litio 18650. Rojo: menos de 3,5 V. Amarillo: de 3,5 a 3,7 V. Verde: 3,7 V o más. Se cambia en `thresholds` del bloque *Batería*.

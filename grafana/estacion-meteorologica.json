@@ -329,6 +329,33 @@
               }
             ]
           }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "windowFunctions",
+            "alias": "Temperatura suavizada",
+            "replaceFields": false,
+            "window": {
+              "field": "Temperatura",
+              "reducer": "mean",
+              "windowAlignment": "centered",
+              "windowSizeMode": "percentage",
+              "windowSize": 0.05
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Temperatura": true
+            },
+            "indexByName": {},
+            "renameByName": {
+              "Temperatura suavizada": "Temperatura"
+            }
+          }
         }
       ],
       "fieldConfig": {
@@ -343,10 +370,11 @@
             "drawStyle": "line",
             "lineWidth": 2,
             "fillOpacity": 10,
-            "showPoints": "auto",
+            "showPoints": "never",
             "pointSize": 5,
             "spanNulls": true,
-            "axisPlacement": "auto"
+            "axisPlacement": "auto",
+            "lineInterpolation": "smooth"
           },
           "min": -10,
           "max": 50
@@ -478,13 +506,31 @@
           }
         },
         {
+          "id": "calculateField",
+          "options": {
+            "mode": "windowFunctions",
+            "alias": "Presión suavizada",
+            "replaceFields": false,
+            "window": {
+              "field": "Presión",
+              "reducer": "mean",
+              "windowAlignment": "centered",
+              "windowSizeMode": "percentage",
+              "windowSize": 0.05
+            }
+          }
+        },
+        {
           "id": "organize",
           "options": {
             "excludeByName": {
+              "Presión": true,
               "Presión hPa": true
             },
             "indexByName": {},
-            "renameByName": {}
+            "renameByName": {
+              "Presión suavizada": "Presión"
+            }
           }
         }
       ],
@@ -500,10 +546,11 @@
             "drawStyle": "line",
             "lineWidth": 2,
             "fillOpacity": 10,
-            "showPoints": "auto",
+            "showPoints": "never",
             "pointSize": 5,
             "spanNulls": true,
-            "axisPlacement": "auto"
+            "axisPlacement": "auto",
+            "lineInterpolation": "smooth"
           },
           "min": 0.88,
           "max": 1.04
@@ -607,6 +654,33 @@
               }
             ]
           }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "windowFunctions",
+            "alias": "Humedad suavizada",
+            "replaceFields": false,
+            "window": {
+              "field": "Humedad",
+              "reducer": "mean",
+              "windowAlignment": "centered",
+              "windowSizeMode": "percentage",
+              "windowSize": 0.05
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Humedad": true
+            },
+            "indexByName": {},
+            "renameByName": {
+              "Humedad suavizada": "Humedad"
+            }
+          }
         }
       ],
       "fieldConfig": {
@@ -621,10 +695,11 @@
             "drawStyle": "line",
             "lineWidth": 2,
             "fillOpacity": 10,
-            "showPoints": "auto",
+            "showPoints": "never",
             "pointSize": 5,
             "spanNulls": true,
-            "axisPlacement": "auto"
+            "axisPlacement": "auto",
+            "lineInterpolation": "smooth"
           },
           "min": 0,
           "max": 100
