@@ -59,27 +59,6 @@
             "uid": "bg8jvxudgn8qoe"
           },
           "type": "json",
-          "source": "inline",
-          "parser": "backend",
-          "format": "table",
-          "data": "[{\"hora\": ${__timeTo}}]",
-          "root_selector": "",
-          "filters": [],
-          "columns": [
-            {
-              "selector": "hora",
-              "text": "Hora en Madrid",
-              "type": "number"
-            }
-          ]
-        },
-        {
-          "refId": "B",
-          "datasource": {
-            "type": "yesoreyeram-infinity-datasource",
-            "uid": "bg8jvxudgn8qoe"
-          },
-          "type": "json",
           "source": "url",
           "parser": "backend",
           "format": "table",
@@ -124,10 +103,6 @@
                 }
               }
             ]
-          },
-          "filter": {
-            "id": "byRefId",
-            "options": "B"
           }
         },
         {
@@ -148,10 +123,6 @@
                 "fixed": "1013.25"
               }
             }
-          },
-          "filter": {
-            "id": "byRefId",
-            "options": "B"
           }
         },
         {
@@ -166,10 +137,6 @@
               "Presión": 1,
               "Humedad": 2
             }
-          },
-          "filter": {
-            "id": "byRefId",
-            "options": "B"
           }
         }
       ],
@@ -179,28 +146,13 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Hora en Madrid"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "time:HH:mm"
-              },
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "text"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
               "options": "Temperatura"
             },
             "properties": [
+              {
+                "id": "displayName",
+                "value": "Temperatura"
+              },
               {
                 "id": "unit",
                 "value": "celsius"
@@ -225,8 +177,12 @@
             },
             "properties": [
               {
+                "id": "displayName",
+                "value": "Presión (atm)"
+              },
+              {
                 "id": "unit",
-                "value": "suffix:atm"
+                "value": "none"
               },
               {
                 "id": "decimals",
@@ -248,8 +204,12 @@
             },
             "properties": [
               {
+                "id": "displayName",
+                "value": "Humedad"
+              },
+              {
                 "id": "unit",
-                "value": "humidity"
+                "value": "percent"
               },
               {
                 "id": "decimals",
@@ -280,6 +240,9 @@
             "lastNotNull"
           ],
           "fields": ""
+        },
+        "text": {
+          "titleSize": 12
         }
       }
     },

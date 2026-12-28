@@ -47,7 +47,7 @@ El panel busca la fuente por su UID (`bg8jvxudgn8qoe`, el final de la dirección
 
 ## Medidas actuales
 
-El primer bloque enseña la hora de Madrid y la última medida que ha llegado a ThingSpeak en los últimos 60 minutos (`minutes=60`). Si no ha llegado ninguna, solo sale la hora. La hora es una consulta de Infinity sin internet (`inline`) con `${__timeTo}`: es la del momento en que se actualiza el panel, cada minuto. Temperatura, presión y humedad van en un solo bloque para que sigan en la misma línea en el móvil.
+El primer bloque enseña la última medida que ha llegado a ThingSpeak en los últimos 60 minutos (`minutes=60`). Si no ha llegado ninguna, sale vacío. La presión lleva la unidad en el nombre, para que los números quepan más grandes en el móvil. Temperatura, presión y humedad van en un solo bloque para que sigan en la misma línea en el móvil.
 
 ## Escalas de las gráficas
 
