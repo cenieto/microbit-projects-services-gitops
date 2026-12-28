@@ -329,33 +329,6 @@
               }
             ]
           }
-        },
-        {
-          "id": "calculateField",
-          "options": {
-            "mode": "windowFunctions",
-            "alias": "Temperatura suavizada",
-            "replaceFields": false,
-            "window": {
-              "field": "Temperatura",
-              "reducer": "mean",
-              "windowAlignment": "centered",
-              "windowSizeMode": "percentage",
-              "windowSize": 0.05
-            }
-          }
-        },
-        {
-          "id": "organize",
-          "options": {
-            "excludeByName": {
-              "Temperatura": true
-            },
-            "indexByName": {},
-            "renameByName": {
-              "Temperatura suavizada": "Temperatura"
-            }
-          }
         }
       ],
       "fieldConfig": {
@@ -506,31 +479,13 @@
           }
         },
         {
-          "id": "calculateField",
-          "options": {
-            "mode": "windowFunctions",
-            "alias": "Presión suavizada",
-            "replaceFields": false,
-            "window": {
-              "field": "Presión",
-              "reducer": "mean",
-              "windowAlignment": "centered",
-              "windowSizeMode": "percentage",
-              "windowSize": 0.05
-            }
-          }
-        },
-        {
           "id": "organize",
           "options": {
             "excludeByName": {
-              "Presión": true,
               "Presión hPa": true
             },
             "indexByName": {},
-            "renameByName": {
-              "Presión suavizada": "Presión"
-            }
+            "renameByName": {}
           }
         }
       ],
@@ -653,33 +608,6 @@
                 "desc": false
               }
             ]
-          }
-        },
-        {
-          "id": "calculateField",
-          "options": {
-            "mode": "windowFunctions",
-            "alias": "Humedad suavizada",
-            "replaceFields": false,
-            "window": {
-              "field": "Humedad",
-              "reducer": "mean",
-              "windowAlignment": "centered",
-              "windowSizeMode": "percentage",
-              "windowSize": 0.05
-            }
-          }
-        },
-        {
-          "id": "organize",
-          "options": {
-            "excludeByName": {
-              "Humedad": true
-            },
-            "indexByName": {},
-            "renameByName": {
-              "Humedad suavizada": "Humedad"
-            }
           }
         }
       ],

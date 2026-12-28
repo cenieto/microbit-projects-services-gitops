@@ -61,9 +61,9 @@ El sensor da la presión del sitio, no la que se da en los partes del tiempo (a 
 
 Las horas de todo el panel son las de Madrid (`timezone`).
 
-## Gráficas suaves
+## Gráficas
 
-El sensor manda números enteros, y sin suavizar las gráficas suben y bajan a escalones. Cada gráfica enseña la media móvil centrada del 5 % de los puntos que se ven (en 24 horas, algo más de una hora) y une los puntos con una curva. Los picos cortos salen más bajos que en la realidad. Las medidas de ThingSpeak no cambian, y el bloque de los últimos valores no se suaviza. Se cambia en `windowSize` de cada gráfica.
+Las medidas salen tal como llegan, unidas con una línea curva (`lineInterpolation: smooth`), sin medias. El sensor manda números enteros, así que cada cambio es de una unidad.
 
 ## Batería
 
